@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#17130f">
+  <title>Shadow of Baghdad</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317130f'/%3E%3Cpath d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23d7b778'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Shadow of Baghdad game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><b>SHADOW <i>OF</i> BAGHDAD</b><small>AN INTERACTIVE ADVENTURE</small></div></div>
+      <div class="chapter-tag"><span class="live-dot"></span><span id="chapter-label">CHAPTER I</span><span class="tag-divider">/</span><span id="region-label">THE OLD CITY</span></div>
+      <div class="top-actions"><button class="icon-btn" id="journal-button" title="Journal · J">☷ <span>JOURNAL</span></button><button class="icon-btn" id="settings-button" title="Settings">⚙ <span>SETTINGS</span></button></div>
+    </header>
+    <section class="quest-card" aria-live="polite"><div class="eyebrow"><span class="quest-diamond">◇</span> CURRENT OBJECTIVE</div><h1 id="quest-title">A Letter in the Dust</h1><p id="quest-description">Find the old letter in the courtyard.</p><div class="quest-progress"><span id="quest-progress"></span></div><small id="quest-count">0 / 1</small></section>
+    <section class="right-stack"><div class="minimap-frame"><div class="map-heading"><span>THE OLD CITY</span><span class="map-coords" id="coords">31° 57′ N</span></div><canvas id="minimap" width="176" height="176"></canvas><div class="map-legend"><span class="player-dot"></span> YOU <span class="gold-dot"></span> OBJECTIVE</div></div>
+      <div class="weather-pill"><span class="weather-icon">☼</span><div><b id="weather-name">GOLDEN HOUR</b><small id="weather-sub">CLEAR SKIES · 28°C</small></div></div></section>
+    <section class="player-panel"><div class="portrait"><div class="portrait-art">ز</div><span class="level-tag" id="level">01</span></div><div class="player-info"><div class="player-name">ZAYN <span>AL-FAROOQ</span></div><div class="health-row"><span>VITALITY</span><div class="health-track"><i id="health-bar"></i></div><b id="health-value">100</b></div><div class="xp-row"><span>RENOWN</span><div class="xp-track"><i id="xp-bar"></i></div><b id="xp-value">0 / 100</b></div></div><div class="inventory"><div class="inventory-icon">◈</div><b id="coin-count">0</b><small>DIRHAMS</small></div></section>
+    <div class="interaction-hint" id="interaction-hint"><kbd>E</kbd><span>INTERACT</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="dialogue" id="dialogue"><div class="dialogue-inner"><div class="speaker-line"><span class="speaker-mark">✦</span><span id="speaker">HAKIM</span><span class="dialogue-rule"></span><button id="close-dialogue" aria-label="Close dialogue">×</button></div><p id="dialogue-text"></p><div class="dialogue-actions" id="dialogue-actions"></div></div></div>
+    <div class="overlay" id="journal"><div class="modal-card journal-card"><button class="modal-close" data-close="journal">×</button><div class="eyebrow">FIELD NOTES · BAGHDAD, 1258</div><h2>Journal</h2><div class="tabs"><button class="tab active" data-tab="missions">MISSIONS</button><button class="tab" data-tab="side">SIDE QUESTS</button><button class="tab" data-tab="clues">CLUES &amp; RELICS</button><button class="tab" data-tab="people">CHARACTERS</button></div><div class="journal-content" id="journal-content"></div><div class="modal-foot"><span>PROGRESS AUTOSAVES LOCALLY</span><span id="save-status">● SAVED</span></div></div></div>
+    <div class="overlay" id="settings"><div class="modal-card settings-card"><button class="modal-close" data-close="settings">×</button><div class="eyebrow">TUNE YOUR EXPERIENCE</div><h2>Settings</h2><div class="setting-row"><div><b>Visual quality</b><small>Adjust atmospheric detail for your device</small></div><select id="quality"><option>Low</option><option>Medium</option><option selected>High</option><option>Ultra</option></select></div><div class="setting-row"><div><b>Sound ambience</b><small>Procedural city and desert soundscape</small></div><button class="toggle on" id="sound-toggle">ON</button></div><div class="setting-row"><div><b>Language</b><small>Interface and subtitles</small></div><select id="language"><option>English</option><option>اردو</option></select></div><div class="setting-row"><div><b>Save game</b><small>Keep your journey on this device</small></div><button class="outline-button" id="save-button">SAVE NOW</button></div><div class="controls-note"><b>CONTROLS</b><span>W A S D / ARROWS <i>Move</i></span><span>E <i>Interact</i></span><span>SHIFT <i>Run</i></span><span>SPACE <i>Quick strike</i></span><span>J <i>Journal</i></span></div></div></div>
+    <div class="start-screen" id="start-screen"><div class="start-backdrop"></div><div class="title-lockup"><div class="title-overline">A TALE OF MEMORY, LOYALTY & SHADOW</div><h1>SHADOW<br><span>OF</span> BAGHDAD</h1><div class="title-rule"><i></i> بغداد <i></i></div><p>THE CITY REMEMBERS WHAT THE WORLD HAS FORGOTTEN.</p><button id="begin-button" class="begin-button"><span>BEGIN YOUR JOURNEY</span><b>→</b></button><div class="start-note">A browser-playable cinematic adventure · Autosave enabled</div></div><div class="start-footer"><span>1258 CE · THE LAST EVENING OF AUTUMN</span><span>© THE HOUSE OF THE TWO RIVERS</span></div></div>
+    <div class="chapter-card" id="chapter-card"><div class="chapter-overline">THE STORY OF ZAYN AL-FAROOQ</div><div class="chapter-number">I</div><h2>THE NIGHT<br>OF SHADOWS</h2><div class="chapter-rule"></div><p>When the lamps go dark, the truth begins.</p><button id="chapter-continue">ENTER BAGHDAD <span>→</span></button></div>
+    <div class="touch-controls" id="touch-controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button id="touch-interact">E</button></div>
+    <div class="bottom-bar"><span><i class="keycap">WASD</i> MOVE <i class="keycap">SHIFT</i> RUN</span><span id="world-time">DUSK · 18:42</span><span><i class="keycap">E</i> INTERACT <i class="keycap">J</i> JOURNAL</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
